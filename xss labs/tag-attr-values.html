@@ -1,0 +1,31 @@
+<!-- XSS in HTML tag attributes -->
+
+<!-- 
+1. 
+When the XSS context is into an HTML tag attribute value, you might sometimes be able to
+terminate the attribute value, close the tag, and introduce a new one. 
+For example: 
+--> 
+
+"><script>alert(document.domain)</script>
+
+
+// 2. 
+// More commonly in this situation, angle brackets are blocked or encoded, so your input cannot 
+// break out of the tag in which it appears. Provided you can terminate the attribute value, you
+//  can normally introduce a new attribute that creates a scriptable context, such as an event handler.
+// For example:
+" autofocus onfocus=alert(document.domain) x="
+
+
+
+// 3. 
+// Sometimes the XSS context is into a type of HTML tag attribute that itself can create a 
+// scriptable context. Here, you can execute JavaScript without needing to terminate the attribute value. 
+// For example, if the XSS context is into the href attribute of an anchor tag, you can use the 
+// javascript pseudo-protocol to execute script. 
+
+// For example:
+<a href="javascript:alert(document.domain)">
+
+    
